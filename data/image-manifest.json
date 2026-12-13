@@ -664,6 +664,14 @@
     "originalHeight": 1440
   },
   {
+    "src": "/images/events/flute-mali-centenary.webp",
+    "width": 1080,
+    "height": 1350,
+    "original": "legacy/assets/img/events/flute-mali-centenary.webp",
+    "originalWidth": 1080,
+    "originalHeight": 1350
+  },
+  {
     "src": "/images/events/ilaiyaraaja-night-sponsor.webp",
     "width": 1050,
     "height": 1400,
@@ -678,6 +686,14 @@
     "original": "legacy/assets/img/events/invocation-flyer.png",
     "originalWidth": 1080,
     "originalHeight": 1080
+  },
+  {
+    "src": "/images/events/kamalambike-thodi-workshop.webp",
+    "width": 1080,
+    "height": 1350,
+    "original": "legacy/assets/img/events/kamalambike-thodi-workshop.webp",
+    "originalWidth": 1080,
+    "originalHeight": 1350
   },
   {
     "src": "/images/events/main-flyerarudra-festival-2025.webp",

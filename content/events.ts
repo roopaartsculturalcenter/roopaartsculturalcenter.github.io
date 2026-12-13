@@ -99,13 +99,12 @@ export interface RaccEventSource {
    */
   seasonOverview?: boolean
   /**
-   * Forces an event to show as upcoming regardless of its date, and to be the
-   * homepage's featured event.
-   *
-   * Currently unused, and that is the healthy state — it existed only to hold
-   * Navtar in the featured slot while the site had no future-dated events. Real
-   * ones now exist, so the flag came off and placement is fully automatic again.
-   * Kept as the escape hatch for a genuine "this is the headline act" override.
+   * Makes this the homepage's featured event over any earlier-dated upcoming
+   * event. It no longer touches status: a pinned event still becomes past on
+   * its date, so the feature and the banner retire on their own, and the pin
+   * simply stops mattering. (The old behaviour — forcing "upcoming" regardless
+   * of date, used once to hold Navtar in the slot — would have kept Arudra 2027
+   * on the banner forever after Feb 27.)
    */
   pinned?: boolean
 }
@@ -183,6 +182,57 @@ const source: RaccEventSource[] = [
     tickets: 'VIP $100 · Platinum $50 · Gold $35 · Group discounts available.',
   },
   {
+    // Past from day one: the event ran before it was listed. No rsvpUrl, no
+    // actionLabel and no tickets, so the page renders no call to action anywhere.
+    // The teacher-facing constraints (no accompanist names, no street address)
+    // are met by listing only the three billed performers and the city.
+    title: 'Flute Mali Centenary Celebration',
+    slug: 'flute-mali-centenary',
+    date: '2026-11-14',
+    dateLabel: 'Saturday, November 14, 2026 · 10:00 AM–1:00 PM CT',
+    artists: [
+      'V. Sriram, in conversation (moderated by Murali Santhanam)',
+      'Dhruv Vadhiraj, flute',
+      'Srikar Satish, flute',
+    ],
+    description:
+      'A morning honouring the legacy of T.R. Mahalingam (Flute Mali), 1926–2026. ' +
+      'Programme: In Conversation 10:00–11:00 AM; Flute Mini Recital 11:00–11:45 AM; ' +
+      'Flute Concert 11:45 AM–1:00 PM.',
+    venue: 'Sugar Land, TX',
+    meta: 'Sugar Land, TX · 10:00 AM–1:00 PM',
+    flyerImage: '/images/events/flute-mali-centenary.webp',
+    flyerAlt:
+      'Flute Mali Centenary Celebration flyer: Saturday, November 14, 2026, 10 AM to 1 PM CT, ' +
+      'Sugar Land, Texas, with a 1942 photograph of T.R. Mahalingam playing the flute.',
+  },
+  {
+    // Listed on /events only; the homepage feature and the sitewide banner stay
+    // on Arudra 2027, which carries `pinned` for exactly that reason. Hosted by
+    // the organisation: no teacher name, and the class link is emailed to
+    // registrants, never published here.
+    title: 'Kamalambike (Raga Thodi) Online Workshop',
+    slug: 'kamalambike-thodi-workshop',
+    date: '2027-01-16',
+    dateLabel: 'Saturday, January 16, 2027 · 9:00–11:00 AM CST',
+    artists: [],
+    description:
+      'An online workshop on Kamalambike in Raga Thodi, from the Kamalamba Navaavaranam. ' +
+      'For advanced students and musicians only. Participants receive a detailed lesson on ' +
+      'two songs in Raga Thodi, notation and a recording, and send a recording of their ' +
+      'rendition afterward so the padantharam is learned properly. Registration $40, ' +
+      'payable to RACC on Zeffy.',
+    venue: 'Online',
+    meta: 'Online · 9:00–11:00 AM CST',
+    rsvpUrl: 'https://www.zeffy.com/en-US/ticketing/kamalambike-raga-thodi-online-workshop',
+    actionLabel: 'Register',
+    flyerImage: '/images/events/kamalambike-thodi-workshop.webp',
+    flyerAlt:
+      'Kamalambike online workshop flyer: Raga Thodi, Kamalamba Navaavaranam, Saturday, ' +
+      'January 16, 2027, 9 to 11 AM CST, for advanced students and musicians, registration ' +
+      '$40 on Zeffy, hosted by Roopa Arts Cultural Center.',
+  },
+  {
     // Everything here is read off the save-the-date poster and nothing more: day,
     // date and venue. `artists` stays empty because the poster announces no bill,
     // and there is no `production` because no programme exists yet. Both fill in
@@ -211,6 +261,9 @@ const source: RaccEventSource[] = [
       'Save-the-date poster for Arudra 2027 at the Jewish Community Center of Houston, ' +
       'with a goddess holding a lotus, a parrot at her shoulder, between two temple gopurams',
     rsvpUrl: 'https://www.zeffy.com/en-US/ticketing/arudra-2027-raccs-signature-annual-production',
+    // The January workshop sorts ahead of this by date, but the homepage feature
+    // and the banner must stay on Arudra 2027 while both are upcoming.
+    pinned: true,
   },
   {
     // Aug 2 2026 — already run, so this derives as past on its own and appears
@@ -396,7 +449,6 @@ export function chicagoDate(now: Date): string {
  * upcoming through the end of its (last) day in Texas, not until midnight UTC.
  */
 export function statusAsOf(e: RaccEventSource, onDate: string): 'upcoming' | 'past' {
-  if (e.pinned) return 'upcoming'
   // A season summary has no date but is not history.
   if (e.seasonOverview) return 'upcoming'
   if (!e.date) return 'past'
