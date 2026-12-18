@@ -207,6 +207,29 @@ const source: RaccEventSource[] = [
       'Sugar Land, Texas, with a 1942 photograph of T.R. Mahalingam playing the flute.',
   },
   {
+    // Community drive, not a staged performance: two drop-off days, no venue
+    // published (drop-off is arranged over the organisation's public email,
+    // which is already sitewide), no ticketing, so no CTA anywhere. The end
+    // date keeps it upcoming through the second drop-off day, after which it
+    // retires to past on its own.
+    title: 'Christmas Toy Drive 2026',
+    slug: 'christmas-toy-drive',
+    date: '2026-12-19',
+    endDate: '2026-12-22',
+    dateLabel: 'December 19 & 22, 2026',
+    artists: [],
+    description:
+      'Donate new, unwrapped toys for Fort Bend families, in support of Veterans Hall ' +
+      'of Fort Bend. Drop off toys on Saturday, December 19 or Tuesday, December 22. ' +
+      'For drop-off details, contact roopaartsculturalcenter@gmail.com.',
+    meta: 'Drop-off days · In support of Veterans Hall of Fort Bend',
+    flyerImage: '/images/events/christmas-toy-drive.webp',
+    flyerAlt:
+      'Christmas Toy Drive 2026 flyer: donate new, unwrapped toys for Fort Bend families ' +
+      'in support of Veterans Hall of Fort Bend; drop off toys on Saturday, December 19 ' +
+      'or Tuesday, December 22; for drop-off, contact roopaartsculturalcenter@gmail.com.',
+  },
+  {
     // Listed on /events only; the homepage feature and the sitewide banner stay
     // on Arudra 2027, which carries `pinned` for exactly that reason. Hosted by
     // the organisation: no teacher name, and the class link is emailed to
