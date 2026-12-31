@@ -219,9 +219,9 @@ const source: RaccEventSource[] = [
     dateLabel: 'December 19 & 22, 2026',
     artists: [],
     description:
-      'Donate new, unwrapped toys for Fort Bend families, in support of Veterans Hall ' +
-      'of Fort Bend. Drop off toys on Saturday, December 19 or Tuesday, December 22. ' +
-      'For drop-off details, contact roopaartsculturalcenter@gmail.com.',
+      'RACC collected new, unwrapped toys for Fort Bend families, in support of ' +
+      'Veterans Hall of Fort Bend, with drop-off days on Saturday, December 19 and ' +
+      'Tuesday, December 22, 2026. Thank you to everyone who donated.',
     meta: 'Drop-off days · In support of Veterans Hall of Fort Bend',
     flyerImage: '/images/events/christmas-toy-drive.webp',
     flyerAlt:
